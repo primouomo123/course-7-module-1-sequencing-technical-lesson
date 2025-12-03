@@ -5,8 +5,11 @@ def display_tasks(task_list):
 
 def filter_tasks(task_list, keyword):
     filtered = [task for task in task_list if keyword.lower() in task.lower()]
-    print(f"\nTasks matching '{keyword}':")
-    display_tasks(filtered)
+    if not filtered:
+        print(f"\nNo tasks found for '{keyword}'.")
+    else:
+        print(f"\nTasks matching '{keyword}':")
+        display_tasks(filtered)
 
 def task_generator(task_list, keyword):
     return (task for task in task_list if keyword.lower() in task.lower())
